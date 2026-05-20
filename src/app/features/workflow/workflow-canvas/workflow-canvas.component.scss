@@ -1,0 +1,200 @@
+@use '../../../../styles/mixins' as m;
+
+.canvas-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--canvas-bg);
+  height: 100%;
+}
+
+.toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+  display: flex;
+  gap: 6px;
+}
+
+.bottom-toolbar {
+  position: absolute;
+  bottom: 12px;
+  right: 32px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--canvas-bg);
+  border: 1px solid var(--border);
+  padding: 6px 6px;
+  border-radius: 10px;
+  @include m.workflow-shadow;
+
+  .divider {
+    width: 1px;
+    height: 18px;
+    background-color: var(--border);
+    margin: 0 4px;
+  }
+}
+
+.btn-tool,
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 150ms ease;
+  font-family: var(--font-sans);
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.btn-tool {
+  background-color: var(--card);
+  color: var(--muted-fg);
+  border: 1px solid var(--border);
+
+  &:hover {
+   background: #000000;
+  }
+
+  &--icon-only {
+    padding: 0;
+    width: 28px;
+    height: 28px;
+
+    lucide-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &--danger {
+    width: 4rem;
+    color: #ffffff;
+    background: #c33737;
+
+    &:hover {
+      background: #8d2727;
+    }
+  }
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-fg);
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.empty-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+
+  &__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: var(--muted);
+    @include m.flex-center;
+    margin-bottom: 12px;
+    color: var(--muted-fg);
+  }
+
+  &__title {
+    color: var(--muted-fg);
+    font-size: 13px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  &__subtitle {
+    color: var(--muted-gg);
+    font-size: 11px;
+    margin-top: 4px;
+  }
+}
+
+.canvas-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.json-panel {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  z-index: 10;
+  width: 400px;
+  max-height: 55vh;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  @include m.workflow-shadow-lg;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &__header {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted-fg);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    button {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      @include m.flex-center;
+      color: var(--muted-fg);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+
+      &:hover {
+        color: var(--foreground);
+      }
+    }
+  }
+
+  &__content {
+    padding: 16px;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow: auto;
+    max-height: 48vh;
+    color: var(--foreground);
+    margin: 0;
+    font-family: var(--font-mono);
+  }
+}

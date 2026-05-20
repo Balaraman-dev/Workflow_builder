@@ -1,0 +1,113 @@
+<div class="canvas-container">
+  <!-- Top Toolbar -->
+  <div class="toolbar">
+    <button class="btn-tool" (click)="undo()" [disabled]="!wf.canUndo()" title="Undo">
+      <lucide-icon name="undo" [size]="13"></lucide-icon>
+    </button>
+    <button class="btn-tool" (click)="redo()" [disabled]="!wf.canRedo()" title="Redo">
+      <lucide-icon name="redo" [size]="13"></lucide-icon>
+    </button>
+    <button class="btn-tool" (click)="showJSON = !showJSON">
+      <lucide-icon name="code-2" [size]="13"></lucide-icon>
+      {{ showJSON ? 'Hide' : 'View' }}
+    </button>
+    <button class="btn-primary" (click)="exportJSON()">
+      <lucide-icon name="download" [size]="13"></lucide-icon>
+      Export
+    </button>
+  </div>
+
+  <!-- Bottom Controls -->
+  <div class="bottom-toolbar">
+    <button class="btn-tool btn-tool--icon-only" (click)="zoomOut()" title="Zoom Out">
+      <lucide-icon name="minus" [size]="13"></lucide-icon>
+    </button>
+    <button class="btn-tool btn-tool--icon-only" (click)="zoomIn()" title="Zoom In">
+      <lucide-icon name="plus" [size]="13"></lucide-icon>
+    </button>
+    <button class="btn-tool btn-tool--danger btn-tool--icon-only" (click)="clearCanvas()" title="Clear Canvas">
+      <lucide-icon name="trash-2" [size]="13"></lucide-icon>
+      clear
+    </button>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="(nodes$ | async)?.length === 0" class="empty-state">
+    <div class="empty-state__icon">
+      <lucide-icon name="code-2" [size]="20"></lucide-icon>
+    </div>
+    <p class="empty-state__title">Drop components here to start</p>
+    <p class="empty-state__subtitle">Connect outputs to inputs to define flow</p>
+  </div>
+
+  <svg #svgCanvas
+       class="canvas-svg"
+       [attr.viewBox]="viewBox.x + ' ' + viewBox.y + ' ' + viewBox.w + ' ' + viewBox.h"
+       (drop)="onDrop($event)"
+       (dragover)="onDragOver($event)"
+       (mousedown)="onCanvasMouseDown($event)"
+       [style.cursor]="panState ? 'grabbing' : 'default'"
+  >
+    <defs>
+      <pattern id="grid" [attr.width]="gridSize" [attr.height]="gridSize" patternUnits="userSpaceOnUse">
+        <circle [attr.cx]="gridSize / 2" [attr.cy]="gridSize / 2" r="0.8" fill="#c4c8d0" opacity="0.4" />
+      </pattern>
+    </defs>
+    
+    <rect class="canvas-bg"
+          [attr.x]="viewBox.x - 2000"
+          [attr.y]="viewBox.y - 2000"
+          [attr.width]="viewBox.w + 4000"
+          [attr.height]="viewBox.h + 4000"
+          fill="url(#grid)" />
+
+    <ng-container *ngFor="let edge of edges$ | async; trackBy: trackByEdge">
+      <ng-container *ngIf="getNode(edge.source) && getNode(edge.target)">
+        <g app-svg-edge
+           [edge]="edge"
+           [sourceNode]="getNode(edge.source)!"
+           [targetNode]="getNode(edge.target)!"
+           (doubleClick)="wf.removeEdge($event)">
+        </g>
+      </ng-container>
+    </ng-container>
+
+    <g *ngIf="connectState" app-svg-temp-edge
+       [startX]="connectState.startX"
+       [startY]="connectState.startY"
+       [endX]="connectState.endX"
+       [endY]="connectState.endY">
+    </g>
+
+    <g *ngFor="let node of nodes$ | async; trackBy: trackByNode" app-svg-node
+       [node]="node"
+       [isSelected]="selectedNode === node.id"
+       [isConnected]="hasIncomingEdge(node.id, (edges$ | async))"
+       (nodeMouseDown)="onNodeMouseDown($event)"
+       (connectorMouseDown)="onConnectorMouseDown($event)"
+       (connectorMouseUp)="onConnectorMouseUp($event)"
+       (nodeDblClick)="configNode = getNode($event) || null">
+    </g>
+  </svg>
+
+  <app-node-config-modal *ngIf="configNode"
+                         [node]="configNode"
+                         (closeModal)="configNode = null"
+                         (save)="wf.updateNodeConfig(configNode.id, $event)">
+  </app-node-config-modal>
+
+  <div *ngIf="showJSON" class="json-panel">
+    <div class="json-panel__header">
+      <span>Output</span>
+      <div style="display: flex; gap: 4px;">
+        <button (click)="copyJSON()" title="Copy JSON">
+          <lucide-icon name="copy" [size]="12"></lucide-icon>
+        </button>
+        <button (click)="showJSON = false" title="Close">
+          <lucide-icon name="x" [size]="12"></lucide-icon>
+        </button>
+      </div>
+    </div>
+    <pre class="json-panel__content">{{ wf.toJSON() | json }}</pre>
+  </div>
+</div>

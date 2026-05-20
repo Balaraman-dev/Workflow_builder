@@ -1,0 +1,66 @@
+<svg:g
+  [attr.transform]="'translate(' + node.x + ', ' + node.y + ')'"
+  style="cursor: grab; user-select: none; -webkit-user-select: none;"
+  (mousedown)="onMouseDown($event)"
+  (mouseup)="onNodeMouseUp($event)"
+  (dblclick)="onDoubleClick()"
+>
+  <svg:filter [attr.id]="'shadow-' + node.id" x="-10%" y="-10%" width="130%" height="140%">
+    <svg:feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="rgba(0,0,0,0.08)" />
+    <svg:feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="rgba(0,0,0,0.04)" />
+  </svg:filter>
+
+  <svg:rect
+    [attr.width]="w"
+    [attr.height]="h"
+    rx="10"
+    fill="white"
+    [attr.stroke]="isSelected ? cfg.color : '#e2e5ea'"
+    [attr.stroke-width]="isSelected ? 2 : 1"
+    [attr.filter]="'url(#shadow-' + node.id + ')'"
+  ></svg:rect>
+
+  <svg:rect [attr.width]="w" [attr.height]="h" rx="10" [attr.fill]="bgTint"></svg:rect>
+
+  <svg:rect x="0" y="12" width="3.5" [attr.height]="h - 24" rx="1.75" [attr.fill]="cfg.color"></svg:rect>
+
+  <svg:rect x="14" [attr.y]="(h - 32) / 2" width="32" height="32" rx="8" [attr.fill]="iconBg"></svg:rect>
+
+  <svg:foreignObject x="14" [attr.y]="(h - 32) / 2" width="32" height="32">
+    <div
+      [style.width.px]="32"
+      [style.height.px]="32"
+      style="display: flex; align-items: center; justify-content: center; margin-top:3px"
+      [style.color]="cfg.color"
+    >
+      <lucide-icon [name]="cfg.icon" [size]="16" [strokeWidth]="2.2"></lucide-icon>
+    </div>
+  </svg:foreignObject>
+
+  <svg:text x="56" [attr.y]="h / 2 - 7" text-anchor="start" dominant-baseline="middle"
+    font-size="13" font-weight="600" fill="#1a1d23"
+    style="font-family: 'DM Sans', sans-serif">
+    {{ node.label }}
+  </svg:text>
+
+  <svg:text x="56" [attr.y]="h / 2 + 11" text-anchor="start" dominant-baseline="middle"
+    font-size="10" font-weight="500" fill="#8b8f99"
+    style="font-family: 'DM Sans', sans-serif; letter-spacing: 0.02em">
+    {{ cfg.description }}
+  </svg:text>
+
+  <svg:circle *ngIf="!isConnected"
+    [attr.cx]="w / 2" cy="0" [attr.r]="connectorRadius"
+    fill="white" stroke="#c8ccd4" stroke-width="1.5"
+    style="cursor: crosshair"
+    (mouseup)="onConnectorMouseUp($event)"
+  ></svg:circle>
+  <svg:circle [attr.cx]="w / 2" cy="0" [attr.r]="isConnected ? 2.5 : 2.5" [attr.fill]="isConnected ? '#c8ccd4' : '#c8ccd4'"></svg:circle>
+
+  <svg:circle
+    [attr.cx]="w / 2" [attr.cy]="h" [attr.r]="connectorRadius"
+    [attr.fill]="cfg.color" stroke="white" stroke-width="2"
+    style="cursor: crosshair"
+    (mousedown)="onConnectorMouseDown($event)"
+  ></svg:circle>
+</svg:g>

@@ -1,0 +1,27 @@
+@use 'styles/tokens';
+@use 'styles/typography';
+@use 'styles/mixins';
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-color: var(--border);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Angular CDK overlay reset to avoid layout issues */
+.cdk-overlay-container {
+  z-index: 1000;
+}

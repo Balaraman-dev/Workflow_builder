@@ -1,0 +1,47 @@
+<aside class="sidebar" [class.sidebar--collapsed]="isCollapsed">
+  <div class="sidebar-header">
+    <div class="sidebar-header__info" *ngIf="!isCollapsed">
+      <div class="sidebar-logo">
+        <lucide-icon name="workflow" [size]="16"></lucide-icon>
+      </div>
+      <div>
+        <div class="sidebar-title">Journey Builder</div>
+        <div class="sidebar-subtitle">Marketing Automation</div>
+      </div>
+    </div>
+    
+    <div class="sidebar-logo" *ngIf="isCollapsed">
+      <lucide-icon name="workflow" [size]="16"></lucide-icon>
+    </div>
+  </div>
+
+  <div class="sidebar-section-label" *ngIf="!isCollapsed">Components</div>
+
+  <div class="sidebar-palette">
+    <div *ngFor="let type of nodeTypes" class="node-card" draggable="true" (dragstart)="onDragStart($event, type)"
+      (mouseenter)="hoveredType = type" (mouseleave)="hoveredType = null"
+      [style.border-left]="!isCollapsed && hoveredType === type ? '2px solid ' + config[type].color : '2px solid transparent'"
+      [attr.title]="isCollapsed ? config[type].label + ' - ' + config[type].description : null">
+      <div class="node-card-icon" [style.background-color]="config[type].color + '1a'"
+        [style.color]="config[type].color">
+        <lucide-icon [name]="config[type].icon" [size]="16" [strokeWidth]="2"></lucide-icon>
+      </div>
+      <div class="node-card-text" *ngIf="!isCollapsed">
+        <div class="node-card-label">{{ config[type].label }}</div>
+        <div class="node-card-desc">{{ config[type].description }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <button class="sidebar-toggle" (click)="toggleSidebar()"
+      [attr.title]="isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'">
+      <lucide-icon [name]="isCollapsed ? 'chevron-right' : 'chevron-left'" [size]="12"
+        [strokeWidth]="2.5"></lucide-icon>
+      <span class="sidebar-toggle-text">{{ isCollapsed ? '' : 'Hide' }}</span>
+    </button>
+    <div class="sidebar-footer-text" *ngIf="!isCollapsed">
+      Drag components onto the canvas to build your workflow.
+    </div>
+  </div>
+</aside>

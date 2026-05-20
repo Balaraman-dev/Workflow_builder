@@ -1,0 +1,62 @@
+@use '../../../../styles/mixins' as m;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 150ms ease;
+  font-family: var(--font-sans);
+  border: 1px solid transparent;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &-primary {
+    background-color: transparent;
+    color: var(--primary-fg);
+    @include m.workflow-shadow;
+    
+    &:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+  }
+
+  &-secondary {
+    background-color: var(--muted);
+    color: var(--foreground);
+    
+    &:hover:not(:disabled) {
+      background-color: hsl(var(--muted-fg) / 0.2);
+    }
+  }
+
+  &-outline {
+    background-color: transparent;
+    color: var(--foreground);
+    border-color: var(--border);
+    
+    &:hover:not(:disabled) {
+      background-color: var(--muted);
+    }
+  }
+
+  &-ghost {
+    background-color: transparent;
+    background-color: var(--muted);
+    border: 1px solid transparent;
+    color: var(--muted-fg);
+    
+    &:hover:not(:disabled) {
+      border: 1px solid var(--muted-fg);
+      color: var(--foreground);
+    }
+  }
+}

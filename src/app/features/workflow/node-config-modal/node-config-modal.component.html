@@ -1,0 +1,135 @@
+<div class="modal-backdrop" (click)="onBackdropClick()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="modal-header__info">
+        <div class="modal-header__icon" [style.background-color]="cfg.color + '14'" [style.color]="cfg.color">
+          <lucide-icon [name]="cfg.icon" [size]="16" [strokeWidth]="2.2"></lucide-icon>
+        </div>
+        <div>
+          <h3 class="modal-header__title">{{ cfg.label }} Settings</h3>
+          <p class="modal-header__desc">{{ cfg.description }}</p>
+        </div>
+      </div>
+      <button class="modal-close" (click)="onClose()">
+        <lucide-icon name="x" [size]="14"></lucide-icon>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body" [formGroup]="form">
+      <ng-container [ngSwitch]="node.type">
+        <!-- Audience -->
+        <ng-container *ngSwitchCase="'audience'">
+          <div class="field">
+            <label>Segment Name</label>
+            <select formControlName="segmentName">
+              <option value="">Select Segment Name</option>
+              <option value="High-value Users">High-value Users</option>
+              <option value="New Users">New Users</option>
+              <option value="Inactive Users">Inactive Users</option>
+              <option value="Premium Customers">Premium Customers</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Segment ID</label>
+            <select formControlName="segmentId">
+              <option value="">Select Segment ID</option>
+              <option value="SEG_HIGH_001">SEG_HIGH_001</option>
+              <option value="SEG_NEW_002">SEG_NEW_002</option>
+              <option value="SEG_INACTIVE_003">SEG_INACTIVE_003</option>
+              <option value="SEG_PREMIUM_004">SEG_PREMIUM_004</option>
+            </select>
+          </div>
+        </ng-container>
+
+        <!-- Filter -->
+        <ng-container *ngSwitchCase="'filter'">
+          <div class="field">
+            <label>Field</label>
+            <input type="text" formControlName="field" placeholder="e.g. country">
+          </div>
+          <div class="field">
+            <label>Operator</label>
+            <select formControlName="operator">
+              <option value="">Select Operator</option>
+              <option value="equals">Equals</option>
+              <option value="contains">Contains</option>
+              <option value="gt">Greater Than (gt)</option>
+              <option value="lt">Less Than (lt)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Value</label>
+            <input type="text" formControlName="value" placeholder="e.g. US">
+          </div>
+        </ng-container>
+
+        <!-- Split -->
+        <ng-container *ngSwitchCase="'split'">
+          <div class="field">
+            <label>Split Type</label>
+            <select formControlName="splitType">
+              <option value="ab">A/B Split</option>
+              <option value="random">Random</option>
+              <option value="percentage">Percentage</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ratio (%)</label>
+            <input type="text" formControlName="ratio" placeholder="50">
+          </div>
+        </ng-container>
+
+        <!-- Action -->
+        <ng-container *ngSwitchCase="'action'">
+          <div class="field">
+            <label>Channel</label>
+            <select formControlName="actionType">
+              <option value="">Select Channel</option>
+              <option value="email">Email</option>
+              <option value="sms">SMS</option>
+              <option value="webhook">Webhook</option>
+              <option value="push">Push Notification</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Template ID</label>
+            <input type="text" formControlName="templateId" placeholder="tpl_9f3k...">
+          </div>
+        </ng-container>
+
+        <!-- Wait -->
+        <ng-container *ngSwitchCase="'wait'">
+          <div class="field">
+            <label>Duration</label>
+            <input type="text" formControlName="duration" placeholder="e.g. 24">
+          </div>
+          <div class="field">
+            <label>Unit</label>
+            <select formControlName="unit">
+              <option value="minutes">Minutes</option>
+              <option value="hours">Hours</option>
+              <option value="days">Days</option>
+            </select>
+          </div>
+        </ng-container>
+
+        <!-- End -->
+        <ng-container *ngSwitchCase="'end'">
+          <div class="field">
+            <label>Exit Reason</label>
+            <input type="text" formControlName="reason" placeholder="completed, unsubscribed, dropped">
+          </div>
+        </ng-container>
+      </ng-container>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <app-button variant="ghost" (onClick)="onClose()">Cancel</app-button>
+      <app-button variant="primary" [style.background-color]="cfg.color" (onClick)="onSave()">Apply</app-button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+:root {
+  --background:       hsl(228, 14%, 96%);
+  --foreground:       hsl(228, 20%, 10%);
+  --card:             hsl(0, 0%, 100%);
+  --primary:          hsl(230, 62%, 50%);
+  --primary-fg:       hsl(0, 0%, 100%);
+  --muted:            hsl(228, 12%, 93%);
+  --muted-fg:         hsl(228, 8%, 50%);
+  --muted-gg:         hsl(229, 14%, 76%);
+  --border:           hsl(228, 12%, 87%);
+  --input:            hsl(228, 12%, 87%);
+  --radius:           0.5rem;
+  --sidebar-bg:       hsl(232, 22%, 11%);
+  --sidebar-fg:       hsl(228, 10%, 78%);
+  --sidebar-primary:  hsl(230, 62%, 56%);
+  --sidebar-primary-fg: hsl(0, 0%, 100%);
+  --sidebar-accent:   hsl(232, 18%, 16%);
+  --sidebar-accent-fg:hsl(228, 10%, 88%);
+  --sidebar-border:   hsl(232, 16%, 18%);
+  --canvas-bg:        hsl(228, 14%, 94%);
+  --canvas-grid:      hsl(228, 12%, 87%);
+  --node-audience:    #3b5fe0;
+  --node-filter:      #e07b24;
+  --node-split:       #8b45d6;
+  --node-action:      #1a9a6b;
+  --node-wait:        #d4a017;
+  --node-end:         #6b7280;
+  --font-sans:        'DM Sans', system-ui, sans-serif;
+  --font-mono:        'IBM Plex Mono', 'Menlo', monospace;
+  --label :         #5b606a ;
+}
+
+.dark {
+  --background:       hsl(232, 22%, 8%);
+  --foreground:       hsl(228, 10%, 92%);
+  --card:             hsl(232, 20%, 12%);
+  --primary:          hsl(230, 62%, 56%);
+  --primary-fg:       hsl(0, 0%, 100%);
+  --muted:            hsl(232, 16%, 16%);
+  --muted-fg:         hsl(228, 8%, 52%);
+  --border:           hsl(232, 16%, 20%);
+  --input:            hsl(232, 16%, 20%);
+  --sidebar-bg:       hsl(232, 26%, 6%);
+  --sidebar-fg:       hsl(228, 10%, 78%);
+  --sidebar-accent:   hsl(232, 22%, 12%);
+  --sidebar-accent-fg:hsl(228, 10%, 88%);
+  --sidebar-border:   hsl(232, 22%, 14%);
+  --canvas-bg:        hsl(232, 22%, 9%);
+  --canvas-grid:      hsl(232, 18%, 14%);
+}
